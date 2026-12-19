@@ -7,14 +7,10 @@ name: codeql
 # project is built: it project-references the extension, so compiling it covers all the
 # extension sources while skipping VSIX packaging (which needs no analysis and is slow).
 
+# Started only on demand (gh workflow run, or the Actions tab): tests and builds run on the Mac; GitHub Actions
+# only for what needs Windows (see ~/claude/wisdom/ci-on-the-mac.md, 2026-12-19).
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  schedule:
-    # Weekly, so newly-published query packs surface findings without waiting for a push.
-    - cron: '17 4 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read

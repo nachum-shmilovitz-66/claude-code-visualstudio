@@ -5,11 +5,10 @@ name: ci
 # so it must be built with full MSBuild and run with VSTest — `dotnet test` cannot
 # build the referenced classic VSIX project.
 
+# Started only on demand (gh workflow run, or the Actions tab): tests and builds run on the Mac; GitHub Actions
+# only for what needs Windows (see ~/claude/wisdom/ci-on-the-mac.md, 2026-12-19).
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read

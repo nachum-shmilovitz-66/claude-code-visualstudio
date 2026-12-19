@@ -38,7 +38,8 @@ msbuild tests\ClaudeCode.VisualStudio.Tests\ClaudeCode.VisualStudio.Tests.csproj
 vstest.console.exe tests\ClaudeCode.VisualStudio.Tests\bin\Debug\net48\ClaudeCode.VisualStudio.Tests.dll
 ```
 
-The `ci` workflow runs exactly this on every pull request.
+The `ci` workflow runs exactly this, but only when started by hand (Actions tab or `gh workflow run ci.yml`):
+run it before a release, not on every push, to stay within the Actions budget.
 
 ## Versioning & releases
 
